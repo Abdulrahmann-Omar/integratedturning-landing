@@ -1,0 +1,99 @@
+---
+import { waLink, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  hero: {
+    eyebrow: string;
+    headline: string;
+    headlineAccent: string;
+    sub: string;
+    cta: string;
+    scrollHint: string;
+  };
+  prefill: string;
+}
+
+const { locale, hero, prefill } = Astro.props;
+const isAr = locale === "ar";
+---
+
+<section class="relative isolate min-h-[100svh] overflow-hidden">
+  {/* Video background */}
+  <div class="absolute inset-0 -z-10">
+    <video
+      class="h-full w-full object-cover animate-ken-burns"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="/videos/hero-poster.webp"
+      aria-hidden="true"
+    >
+      <source src="/videos/hero-1080.webm" type="video/webm" />
+      <source src="/videos/hero-720.mp4" type="video/mp4" />
+    </video>
+    {/* Vignette + tint */}
+    <div class="absolute inset-0 bg-hero-vignette"></div>
+    {/* Subtle blur frame on the edges, sharp center */}
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 40%, black 100%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 40%, black 100%);"
+    ></div>
+    {/* Bottom fade into next section */}
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-section-fade"></div>
+  </div>
+
+  {/* Foreground */}
+  <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-6 pb-24 pt-40 sm:px-10">
+    <p class="eyebrow animate-fade-in" style="animation-delay: 0.1s;">{hero.eyebrow}</p>
+
+    <h1
+      class:list={[
+        "mt-6 max-w-4xl text-hero font-semibold leading-[1.05] animate-fade-up",
+        isAr ? "font-ar-display" : "font-display",
+      ]}
+      style="animation-delay: 0.2s;"
+    >
+      <span class="block text-steel-50">{hero.headline}</span>
+      <span class="block text-accent">{hero.headlineAccent}</span>
+    </h1>
+
+    <p
+      class="mt-7 max-w-2xl text-hero-sub text-steel-200 animate-fade-up"
+      style="animation-delay: 0.45s;"
+    >
+      {hero.sub}
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4 animate-fade-up" style="animation-delay: 0.65s;">
+      <a
+        class="btn-wa animate-pulse-soft"
+        href={waLink(prefill)}
+        target="_blank"
+        rel="noopener"
+      >
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.15-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        {hero.cta}
+      </a>
+    </div>
+  </div>
+
+  {/* Scroll cue */}
+  <a
+    href="#services"
+    class="absolute inset-x-0 bottom-8 z-10 mx-auto flex w-fit flex-col items-center gap-2 text-[10px] uppercase tracking-[0.4em] text-steel-200/70 transition hover:text-steel-50"
+    aria-label={hero.scrollHint}
+  >
+    <span>{hero.scrollHint}</span>
+    <span class="h-10 w-px bg-gradient-to-b from-steel-200/0 via-steel-200/60 to-steel-200/0"></span>
+  </a>
+</section>

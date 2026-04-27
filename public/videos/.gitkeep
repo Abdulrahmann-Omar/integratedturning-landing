@@ -1,0 +1,11 @@
+# Drop optimized hero video assets here:
+#   hero-1080.webm   — main loop, ~3-4 MB, 6s, no audio
+#   hero-720.mp4     — H.264 fallback for iOS Safari
+#   hero-poster.webp — first-frame poster, optimized
+#
+# Source footage: https://drive.google.com/drive/folders/155sVG-yBhyKZ75ZSyO4f15x31CQsBjzX
+#
+# Recommended ffmpeg encode (run from a directory containing source.mp4):
+#   ffmpeg -i source.mp4 -vf "scale=1920:-2,fps=30" -c:v libvpx-vp9 -b:v 2.5M -an -t 6 hero-1080.webm
+#   ffmpeg -i source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart -t 6 hero-720.mp4
+#   ffmpeg -i source.mp4 -frames:v 1 -vf "scale=1920:-2" -y poster.png && cwebp -q 80 poster.png -o hero-poster.webp

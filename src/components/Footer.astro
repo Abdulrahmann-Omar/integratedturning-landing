@@ -1,0 +1,20 @@
+---
+import { SITE } from "../i18n/config";
+
+interface Props {
+  footer: {
+    tagline: string;
+    rights: string;
+  };
+}
+
+const { footer } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink-700/40 bg-ink-950">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-steel-400 sm:flex-row sm:px-10">
+    <p>© {year} {SITE.name}. {footer.rights}</p>
+    <p class="text-steel-200">{footer.tagline}</p>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Hero from "../../components/Hero.astro";
+import Services from "../../components/Services.astro";
+import Materials from "../../components/Materials.astro";
+import Industries from "../../components/Industries.astro";
+import WhyUs from "../../components/WhyUs.astro";
+import Gallery from "../../components/Gallery.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import WhatsAppFab from "../../components/WhatsAppFab.astro";
+import t from "../../i18n/ar.json";
+---
+
+<Base
+  locale="ar"
+  title={t.meta.title}
+  description={t.meta.description}
+  ogAlt={t.meta.ogAlt}
+>
+  <Header slot="header" locale="ar" nav={t.nav} />
+  <Hero locale="ar" hero={t.hero} prefill={t.wa.prefill} />
+  <Services services={t.services} />
+  <Materials materials={t.materials} />
+  <Industries industries={t.industries} />
+  <WhyUs why={t.why} />
+  <Gallery gallery={t.gallery} />
+  <Contact contact={t.contact} prefill={t.wa.prefill} />
+  <Footer slot="footer" footer={t.footer} />
+  <WhatsAppFab slot="floating" label={t.wa.fab} prefill={t.wa.prefill} />
+</Base>

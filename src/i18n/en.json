@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "Integrated Turning — Precision CNC Machining in the UAE",
+    "description": "Custom CNC machined parts for any industry. Turning, milling, wire-cut. Delivered in 24 hours. Made in UAE.",
+    "ogAlt": "Integrated Turning — CNC machining factory, Sharjah UAE"
+  },
+  "nav": {
+    "services": "Services",
+    "materials": "Materials",
+    "industries": "Industries",
+    "why": "Why Us",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "switchLang": "العربية"
+  },
+  "hero": {
+    "eyebrow": "CNC Machining · Sharjah, UAE",
+    "headline": "Precision parts.",
+    "headlineAccent": "Delivered in 24 hours.",
+    "sub": "Turning · Milling · Wire-cut · Custom Solutions — for any workshop, garage, or factory.",
+    "cta": "Talk to us on WhatsApp",
+    "scrollHint": "Scroll"
+  },
+  "services": {
+    "eyebrow": "What we make",
+    "heading": "Any part. Any metal. On time.",
+    "lede": "From a single prototype to a full production run — we machine what your workflow demands.",
+    "items": [
+      { "title": "CNC Turning", "desc": "Round shafts, bushings, fittings — high-precision lathe work." },
+      { "title": "CNC Milling", "desc": "3-axis and 4-axis milling for complex geometries." },
+      { "title": "Wire-Cut EDM", "desc": "4-axis wire-cut for tight tolerances and hardened steels." },
+      { "title": "Prototyping", "desc": "From sketch to finished part — fast turnarounds for one-offs." },
+      { "title": "Production Runs", "desc": "Repeatable batch production with consistent QC." },
+      { "title": "Custom Solutions", "desc": "Send us a drawing or a sample — we'll quote in hours." }
+    ]
+  },
+  "materials": {
+    "eyebrow": "Materials",
+    "heading": "All metals. No exceptions.",
+    "items": [
+      "Mild Steel",
+      "Stainless Steel",
+      "Aluminum",
+      "Brass",
+      "Copper",
+      "Bronze",
+      "Tool Steel",
+      "Titanium",
+      "Hardened Alloys"
+    ]
+  },
+  "industries": {
+    "eyebrow": "Built for anyone who builds",
+    "heading": "If your industry uses machines, we make parts for you.",
+    "lede": "We don't gate-keep by sector. Workshops, garages, manufacturing plants, fabricators, R&D labs — bring us a drawing and we'll machine it.",
+    "items": [
+      "Workshops",
+      "Auto Garages",
+      "Manufacturing Plants",
+      "Custom Fabricators",
+      "Spare Parts Suppliers",
+      "Research & Development"
+    ]
+  },
+  "why": {
+    "eyebrow": "Why Integrated Turning",
+    "heading": "Speed, quality, and a UAE address.",
+    "items": [
+      {
+        "title": "24-Hour Delivery",
+        "desc": "Most jobs leave the floor within a day. We move at the speed your line needs."
+      },
+      {
+        "title": "Made in the UAE",
+        "desc": "Local manufacturing — no shipping delays, no customs surprises."
+      },
+      {
+        "title": "Under Emirati Management",
+        "desc": "Owner-led, accountable, transparent — you talk to people who decide."
+      },
+      {
+        "title": "Any Metal, Any Part",
+        "desc": "From a single prototype to a thousand units, in any metal you need."
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Inside the workshop",
+    "heading": "Real work. Real parts.",
+    "lede": "A glimpse of the floor and the parts we ship every day."
+  },
+  "contact": {
+    "eyebrow": "Let's machine it",
+    "heading": "Send a drawing. Get a quote.",
+    "lede": "Fastest channel is WhatsApp. We reply in minutes during working hours.",
+    "ctaWa": "Open WhatsApp",
+    "ctaCall": "Call us",
+    "labels": {
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Sat – Thu · 8:00 – 18:00",
+      "social": "Follow us"
+    }
+  },
+  "footer": {
+    "tagline": "CNC Machining · Made in the UAE",
+    "rights": "All rights reserved."
+  },
+  "wa": {
+    "fab": "WhatsApp",
+    "prefill": "Hello Integrated Turning, I'd like a quote."
+  }
+}

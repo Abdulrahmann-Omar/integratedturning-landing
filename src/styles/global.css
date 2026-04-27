@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-ink-950 text-steel-50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="en"] body {
+    @apply font-sans;
+  }
+  html[lang="ar"] body {
+    @apply font-ar;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    @apply bg-accent text-ink-950;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ink-950;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-wa {
+    @apply inline-flex items-center gap-3 rounded-full bg-wa px-7 py-4 text-base font-semibold text-ink-950 shadow-lg shadow-wa/20 transition hover:bg-[#22c25f] hover:shadow-wa/40 hover:scale-[1.02] focus-visible:ring-wa;
+  }
+
+  .section {
+    @apply mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.3em] text-accent;
+  }
+
+  .h2 {
+    @apply font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+
+  html[lang="ar"] .h2 {
+    @apply font-ar-display tracking-normal;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

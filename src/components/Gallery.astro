@@ -1,0 +1,45 @@
+---
+interface Props {
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    lede: string;
+  };
+}
+
+const { gallery } = Astro.props;
+
+// Placeholder slots — replace with real photos in /public/photos/
+const slots = [
+  { src: "/photos/01.jpg", alt: "CNC turning close-up", aspect: "aspect-[4/5]", span: "row-span-2" },
+  { src: "/photos/02.jpg", alt: "Machined part finish", aspect: "aspect-[4/3]", span: "" },
+  { src: "/photos/03.jpg", alt: "Workshop floor", aspect: "aspect-[4/3]", span: "" },
+  { src: "/photos/04.jpg", alt: "Wire-cut detail", aspect: "aspect-[1/1]", span: "" },
+  { src: "/photos/05.jpg", alt: "Finished components", aspect: "aspect-[1/1]", span: "" },
+  { src: "/photos/06.jpg", alt: "Milling in progress", aspect: "aspect-[4/5]", span: "row-span-2" },
+];
+---
+
+<section id="gallery" class="section">
+  <div class="reveal max-w-3xl">
+    <p class="eyebrow">{gallery.eyebrow}</p>
+    <h2 class="h2 mt-4">{gallery.heading}</h2>
+    <p class="mt-6 text-lg text-steel-200">{gallery.lede}</p>
+  </div>
+
+  <div class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:grid-rows-2 sm:gap-4">
+    {slots.map((s) => (
+      <figure class={`reveal group relative overflow-hidden rounded-xl bg-ink-800 ${s.aspect} ${s.span}`}>
+        <img
+          src={s.src}
+          alt={s.alt}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-ink-800','to-ink-700');"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100"></div>
+      </figure>
+    ))}
+  </div>
+</section>
