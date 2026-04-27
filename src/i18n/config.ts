@@ -8,6 +8,7 @@ export const SITE = {
   mapUrl: "https://maps.app.goo.gl/hnfe9bp4ZKyHHPeUA?g_st=ic",
   facebook: "https://www.facebook.com/integratedturning",
   instagram: "https://www.instagram.com/integratedturning",
+  tiktok: "https://www.tiktok.com/@integratedturning",
 } as const;
 
 export const waLink = (text?: string): string => {

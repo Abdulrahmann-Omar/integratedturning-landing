@@ -1,5 +1,6 @@
 ---
 import { waLink, type Locale } from "../i18n/config";
+import UaeBadge from "./UaeBadge.astro";
 
 interface Props {
   locale: Locale;
@@ -68,6 +69,10 @@ const isAr = locale === "ar";
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-4 animate-fade-up" style="animation-delay: 0.65s;">
+      <UaeBadge variant="bar" size="md" />
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-4 animate-fade-up" style="animation-delay: 0.8s;">
       <a
         class="btn-wa animate-pulse-soft"
         href={waLink(prefill)}

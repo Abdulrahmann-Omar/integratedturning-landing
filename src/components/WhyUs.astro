@@ -1,4 +1,6 @@
 ---
+import UaeFlag from "./UaeFlag.astro";
+
 interface Props {
   why: {
     eyebrow: string;
@@ -8,6 +10,7 @@ interface Props {
 }
 
 const { why } = Astro.props;
+
 ---
 
 <section id="why" class="relative overflow-hidden">
@@ -31,14 +34,56 @@ const { why } = Astro.props;
 
     <div class="mt-20 grid gap-8 sm:grid-cols-2">
       {why.items.map((item, i) => (
-        <article class="reveal relative overflow-hidden rounded-2xl border border-ink-700/60 bg-ink-900/60 p-10 backdrop-blur-sm transition hover:border-accent/40">
-          <div class="absolute -right-6 -top-6 font-display text-[8rem] leading-none text-accent/10 select-none" aria-hidden="true">
+        <article
+          class:list={[
+            "reveal relative overflow-hidden rounded-2xl border p-10 backdrop-blur-sm transition",
+            i === 1
+              ? "border-[#EF3340]/40 bg-gradient-to-br from-ink-900/80 to-ink-800/40 hover:border-[#EF3340]/70"
+              : i === 2
+              ? "border-[#009A44]/40 bg-gradient-to-br from-ink-900/80 to-ink-800/40 hover:border-[#009A44]/70"
+              : "border-ink-700/60 bg-ink-900/60 hover:border-accent/40",
+          ]}
+        >
+          {/* Ghost number */}
+          <div
+            class:list={[
+              "absolute -right-6 -top-6 font-display text-[8rem] leading-none select-none",
+              i === 1 ? "text-[#EF3340]/10" : i === 2 ? "text-[#009A44]/10" : "text-accent/10",
+            ]}
+            aria-hidden="true"
+          >
             0{i + 1}
           </div>
-          <h3 class="font-display text-3xl text-steel-50">{item.title}</h3>
-          <p class="mt-4 text-steel-200">{item.desc}</p>
+
+          {/* UAE stamp badge on the "Made in UAE" card */}
+          {i === 1 && (
+            <div class="mb-6 flex items-center gap-3">
+              <UaeFlag class="h-6 w-10 rounded-sm shadow-md" />
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[#EF3340]">UAE</span>
+            </div>
+          )}
+
+          {/* UAE falcon stamp on the "Emirati Management" card */}
+          {i === 2 && (
+            <div class="mb-6 flex items-center gap-3">
+              <UaeFlag class="h-6 w-10 rounded-sm shadow-md" />
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[#009A44]">Emirati</span>
+            </div>
+          )}
+
+          <h3 class="font-display text-3xl text-[#33b3ff]">{item.title}</h3>
+          <p class="mt-4 text-[#0099ff]/80">{item.desc}</p>
         </article>
       ))}
     </div>
+
+    {/* Full-width UAE identity banner */}
+    <div class="reveal mt-16 flex items-center justify-center gap-0 overflow-hidden rounded-2xl">
+      <div class="h-2 w-full bg-[#EF3340]"></div>
+      <div class="h-2 w-full bg-[#009A44]"></div>
+      <div class="h-2 w-full bg-white/20"></div>
+      <div class="h-2 w-full bg-black/60"></div>
+    </div>
+
   </div>
 </section>

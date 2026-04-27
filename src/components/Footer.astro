@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../i18n/config";
+import UaeBadge from "./UaeBadge.astro";
 
 interface Props {
   footer: {
@@ -13,8 +14,19 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-ink-700/40 bg-ink-950">
-  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-steel-400 sm:flex-row sm:px-10">
-    <p>© {year} {SITE.name}. {footer.rights}</p>
-    <p class="text-steel-200">{footer.tagline}</p>
+  {/* UAE color bar */}
+  <div class="flex h-1 w-full" aria-hidden="true">
+    <div class="flex-1 bg-[#EF3340]"></div>
+    <div class="flex-1 bg-[#009A44]"></div>
+    <div class="flex-1 bg-white/30"></div>
+    <div class="flex-1 bg-black/70"></div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+    <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
+      <p class="text-sm text-steel-400">© {year} {SITE.name}. {footer.rights}</p>
+      <UaeBadge variant="bar" size="sm" />
+      <p class="text-sm text-steel-200">{footer.tagline}</p>
+    </div>
   </div>
 </footer>

@@ -18,9 +18,9 @@ export default {
           600: "#5b6473",
         },
         accent: {
-          DEFAULT: "#d4a017",
-          bright: "#e5b736",
-          deep: "#a87c10",
+          DEFAULT: "#0099ff",
+          bright: "#33b3ff",
+          deep: "#006acc",
         },
         wa: "#25d366",
       },

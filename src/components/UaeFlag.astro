@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<!-- UAE flag — official proportions 1:2, red hoist 1/4 width -->
+<svg
+  class={className}
+  viewBox="0 0 120 60"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="UAE flag"
+>
+  <!-- red hoist band (1/4 width = 30px) -->
+  <rect x="0" y="0" width="30" height="60" fill="#EF3340"/>
+  <!-- green top band -->
+  <rect x="30" y="0" width="90" height="20" fill="#009A44"/>
+  <!-- white middle band -->
+  <rect x="30" y="20" width="90" height="20" fill="#FFFFFF"/>
+  <!-- black bottom band -->
+  <rect x="30" y="40" width="90" height="20" fill="#000000"/>
+</svg>

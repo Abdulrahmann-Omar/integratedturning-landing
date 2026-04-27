@@ -9,14 +9,19 @@ interface Props {
 
 const { gallery } = Astro.props;
 
-// Placeholder slots — replace with real photos in /public/photos/
-const slots = [
-  { src: "/photos/01.jpg", alt: "CNC turning close-up", aspect: "aspect-[4/5]", span: "row-span-2" },
-  { src: "/photos/02.jpg", alt: "Machined part finish", aspect: "aspect-[4/3]", span: "" },
-  { src: "/photos/03.jpg", alt: "Workshop floor", aspect: "aspect-[4/3]", span: "" },
-  { src: "/photos/04.jpg", alt: "Wire-cut detail", aspect: "aspect-[1/1]", span: "" },
-  { src: "/photos/05.jpg", alt: "Finished components", aspect: "aspect-[1/1]", span: "" },
-  { src: "/photos/06.jpg", alt: "Milling in progress", aspect: "aspect-[4/5]", span: "row-span-2" },
+const photos = [
+  { src: "/photos/IMG_9479.JPG", alt: "CNC workshop" },
+  { src: "/photos/IMG_9480.JPG", alt: "Machined components" },
+  { src: "/photos/IMG_9481.JPG", alt: "CNC turning in progress" },
+  { src: "/photos/IMG_9482.JPG", alt: "Precision parts" },
+  { src: "/photos/IMG_9483.JPG", alt: "Workshop floor" },
+  { src: "/photos/IMG_9484.JPG", alt: "Finished parts detail" },
+  { src: "/photos/IMG_9485.JPG", alt: "CNC milling" },
+  { src: "/photos/IMG_9486.JPG", alt: "Metal cutting close-up" },
+  { src: "/photos/IMG_9487.JPG", alt: "Production run" },
+  { src: "/photos/IMG_9488.JPG", alt: "Wire-cut EDM" },
+  { src: "/photos/IMG_9489.JPG", alt: "Custom machined parts" },
+  { src: "/photos/IMG_9490.JPG", alt: "Quality inspection" },
 ];
 ---
 
@@ -27,18 +32,20 @@ const slots = [
     <p class="mt-6 text-lg text-steel-200">{gallery.lede}</p>
   </div>
 
-  <div class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:grid-rows-2 sm:gap-4">
-    {slots.map((s) => (
-      <figure class={`reveal group relative overflow-hidden rounded-xl bg-ink-800 ${s.aspect} ${s.span}`}>
+  <div class="mt-14 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+    {photos.map((p, i) => (
+      <figure
+        class="reveal group relative mb-3 overflow-hidden rounded-xl bg-ink-800 sm:mb-4"
+        style={`animation-delay: ${(i % 4) * 0.08}s`}
+      >
         <img
-          src={s.src}
-          alt={s.alt}
+          src={p.src}
+          alt={p.alt}
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-          onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-ink-800','to-ink-700');"
+          class="block w-full object-cover transition duration-700 group-hover:scale-105"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100"></div>
       </figure>
     ))}
   </div>
