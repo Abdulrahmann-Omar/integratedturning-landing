@@ -23,3 +23,8 @@ pnpm-debug.log*
 
 # astro
 .astro/
+
+# raw source video (too large for git — keep encoded output only)
+public/videos/*.mov
+public/videos/*.MOV
+public/videos/IMG_*
